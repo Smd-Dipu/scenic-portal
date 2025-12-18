@@ -1,0 +1,220 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto Mono', monospace;
+}
+
+body {
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+/* Top Bar */
+.top-bar {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(56, 142, 60, 0.9);
+    /* Green similar to image */
+    display: flex;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.nav-item {
+    padding: 15px 25px;
+    border-right: 1px dashed rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.nav-item:last-child {
+    border-right: none;
+}
+
+.cart-container {
+    position: relative;
+    font-size: 1.5rem;
+    padding: 15px 30px;
+}
+
+.cart-badge {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background-color: #FFC107;
+    /* Amber/Yellow */
+    color: black;
+    font-size: 0.7rem;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Side Menu */
+/* Side Menu */
+.side-menu-container {
+    /* display: none; Removed to allow visibility */
+    position: absolute;
+    bottom: 50px;
+    left: 20px;
+    width: 60px;
+    /* Minimized width */
+    height: 60px;
+    /* Minimized height */
+    overflow: hidden;
+    background-color: rgba(56, 142, 60, 0.95);
+    border-radius: 50%;
+    /* Circle when minimized */
+    padding: 0;
+    transform: scale(1);
+    opacity: 0.8;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.side-menu-container::before {
+    content: '\f0c9';
+    /* FontAwesome hamburger icon */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.side-menu-container:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.side-menu-container.expanded {
+    width: 250px;
+    height: 200px;
+    border-radius: 10px;
+    padding: 20px;
+    cursor: default;
+}
+
+.side-menu-container.expanded::before {
+    display: none;
+}
+
+.side-menu-content {
+    display: none;
+    /* Hidden by default when minimized */
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.side-menu-container.expanded .side-menu-content {
+    display: flex;
+    /* Show content when expanded */
+}
+
+.close-btn {
+    position: absolute;
+    top: -30px;
+    right: -10px;
+    background: white;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 25px;
+    height: 25px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.menu-item {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+    transition: background 0.2s;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Instagram Button */
+.instagram-btn {
+    position: absolute;
+    bottom: 100px;
+    right: 0;
+    background-color: black;
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 60px;
+    /* Minimized width */
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.instagram-btn span {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.instagram-btn.expanded {
+    width: 180px;
+    /* Expanded width */
+    padding: 10px 20px 10px 10px;
+}
+
+.instagram-btn.expanded span {
+    opacity: 1;
+}
+
+.instagram-btn:hover {
+    transform: translateX(-10px);
+}
+
+.insta-icon {
+    font-size: 40px;
+    /* Gradient background for the icon to look like Instagram logo */
+    background: -webkit-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
